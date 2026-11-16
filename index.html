@@ -136,6 +136,7 @@
   <p class="section-label">Guestbook</p>
   <h2 class="section-title">Leave a Note</h2>
 
+ 
   <!-- Guestbook Form -->
   <form id="guestbook-form" class="space-y-4">
     <div>
@@ -147,7 +148,7 @@
       <textarea id="visitor-msg" name="entry.160102149" rows="3" required placeholder="Leave a message..."></textarea>
     </div>
     <button type="submit" id="submit-btn" class="button-secondary">Sign Guestbook</button>
-    <p id="form-status" style="display:none; color: #4ade80;">Thanks! Your message has been posted.</p>
+    <p id="form-status" style="display:none; color: #4ade80;">Thanks! Your message has been submitted and will appear once approved.</p>
   </form>
 
   <hr>
@@ -164,8 +165,113 @@
 
   const form = document.getElementById("guestbook-form");
   const statusMsg = document.getElementById("form-status");
-  const entriesContainer = document.getElementBy
-  <script>
+  const entriesContainer = document.getElementById("guestbook-entries");
+
+  // Submit form silently in the background
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+
+    try {
+      await fetch(FORM_ACTION_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+      });
+
+      form.reset();
+      statusMsg.style.display = "block";
+      setTimeout(() => {
+        statusMsg.style.display = "none";
+      }, 4000);
+    } catch (error) {
+      alert("Something went wrong. Please try again.");
+    }
+  });
+
+  // Load and render ONLY approved messages from your published CSV
+  async function loadGuestbook() {
+    try {
+      const response = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`);
+      const csvText = await response.text();
+      
+      // Parse entire CSV properly (handles multi-line messages) and reverse for newest first
+      const allRows = parseCSV(csvText.trim()).slice(1).reverse();
+      
+      // Keep only rows where Column D ("Approved") is "yes"
+      const approvedRows = allRows.filter(cols => {
+        const approvedStatus = (cols[3] || "").trim().toLowerCase();
+        return approvedStatus === "yes";
+      });
+      
+      if (approvedRows.length === 0) {
+        entriesContainer.innerHTML = "<p>No messages yet. Be the first to sign!</p>";
+        return;
+      }
+
+      entriesContainer.innerHTML = approvedRows.map(cols => {
+        const timestamp = (cols[0] || "").split(" ")[0];
+        const name = cols[1] || "";
+        const message = cols[2] || "";
+
+        if (!name && !message) return "";
+
+        return `
+          <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #333;">
+            <strong>${escapeHTML(name)}</strong> <small style="opacity: 0.7;">(${escapeHTML(timestamp)})</small>
+            <p style="margin-top: 0.25rem; white-space: pre-wrap;">${escapeHTML(message)}</p>
+          </div>
+        `;
+      }).join("");
+    } catch (err) {
+      entriesContainer.innerHTML = "<p>Could not load messages right now.</p>";
+    }
+  }
+
+  // Full CSV parser supporting commas and line breaks inside quoted cells
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let current = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const nextChar = text[i + 1];
+
+      if (char === '"' && inQuotes && nextChar === '"') {
+        current += '"';
+        i++;
+      } else if (char === '"') {
+        inQuotes = !inQuotes;
+      } else if (char === ',' && !inQuotes) {
+        row.push(current);
+        current = "";
+      } else if ((char === '\n' || (char === '\r' && nextChar === '\n')) && !inQuotes) {
+        if (char === '\r') i++;
+        row.push(current);
+        rows.push(row);
+        row = [];
+        current = "";
+      } else {
+        current += char;
+      }
+    }
+    if (current || row.length > 0) {
+      row.push(current);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[tag]));
+  }
+
+  loadGuestbook();
+</script>
 </section>
             
           </main>
