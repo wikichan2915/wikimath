@@ -132,20 +132,39 @@
               <!-- Visitor Guestbook Section (Placed neatly at the bottom) -->
               <!-- Visitor Guestbook Section -->
 <section class="guestbook-container mt-12 p-6 bg-white/80 rounded-lg shadow-sm border border-purple-100">
-  <h3 class="text-xl font-bold text-purple-950 mb-2">💬 Visitor Guestbook</h3>
-  <p class="text-gray-600 mb-6 text-sm">To be fixed</p>
+  <section id="guestbook" class="space-y-6">
+  <p class="section-label">Guestbook</p>
+  <h2 class="section-title">Leave a Note</h2>
 
-  <!-- Cusdis Container -->
-  <div id="cusdis_thread"
-  class="w-full min-h-[280px] sm:min-h-[450px]"
-    data-host="https://cusdis.com"
-    data-app-id="fbf1d767-0fbb-413a-9d5d-e3f6d1c4e407"
-    data-page-id="homepage"
-    data-page-url="https://wkchan2.github.io/.github.io/"
-    data-page-title="Home Guestbook"
-  ></div>
+  <!-- Guestbook Form -->
+  <form id="guestbook-form" class="space-y-4">
+    <div>
+      <label for="visitor-name">Name</label><br>
+      <input type="text" id="visitor-name" name="entry.1934846692" required placeholder="Your name">
+    </div>
+    <div>
+      <label for="visitor-msg">Message</label><br>
+      <textarea id="visitor-msg" name="entry.160102149" rows="3" required placeholder="Leave a message..."></textarea>
+    </div>
+    <button type="submit" id="submit-btn" class="button-secondary">Sign Guestbook</button>
+    <p id="form-status" style="display:none; color: #4ade80;">Thanks! Your message has been posted.</p>
+  </form>
 
-  <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+  <hr>
+
+  <!-- Displayed Messages -->
+  <div id="guestbook-entries">
+    <p>Loading messages...</p>
+  </div>
+</section>
+
+<script>
+  const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfRQmt8Pg_6maRttYMWEVGnZEAERNTeg-tIs6sWa60efA5UMw/formResponse";
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpKVfDpP1E3psGS5JEecVOn8ppNVwPFZ9m8OM6ZbmTvT6S0nQ9ez5g2dyODwN2DGFLMNB3eeNfUh-o/pub?output=csv";
+
+  const form = document.getElementById("guestbook-form");
+  const statusMsg = document.getElementById("form-status");
+  const entriesContainer = document.getElementBy
 </section>
             
           </main>
