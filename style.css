@@ -1992,6 +1992,152 @@ body.lightbox-open {
   height: auto !important;
   overflow: visible !important;
 }
+
+.life-page .section-description {
+  max-width: 46rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.life-summary {
+  margin: 0 0 2.2rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px solid rgba(141, 106, 222, 0.2);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(194, 158, 245, 0.2), transparent 40%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(247, 241, 255, 0.94));
+  box-shadow: 0 14px 36px rgba(91, 67, 136, 0.08);
+  text-align: center;
+}
+
+.life-summary-label {
+  margin: 0;
+  color: var(--accent-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.life-summary-age {
+  margin: 0.4rem 0;
+  color: var(--accent-deep);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.life-summary-age > span:first-child {
+  font-size: 0.62em;
+}
+
+.life-summary-unit {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.24em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.life-summary-copy {
+  max-width: 39rem;
+  margin: 0.8rem auto 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.life-page .article-body h2 {
+  margin-top: 2rem;
+}
+
+.life-writing-placeholder {
+  padding: 1.2rem 1.35rem;
+  border: 1px dashed rgba(141, 106, 222, 0.35);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--muted) !important;
+}
+
+.life-model-note {
+  padding-left: 1rem;
+  border-left: 3px solid rgba(141, 106, 222, 0.4);
+  color: var(--muted) !important;
+  font-size: 0.92rem;
+}
+
+.life-resources {
+  margin-top: 2.6rem;
+}
+
+.life-video {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 12px 30px var(--soft-shadow);
+}
+
+.life-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #211b2c;
+}
+
+.life-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.life-resource-caption {
+  margin: 0 !important;
+  padding: 0.8rem 1rem;
+  color: var(--muted) !important;
+  font-size: 0.9rem;
+}
+
+.life-link-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px dashed rgba(141, 106, 222, 0.35);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.life-link-placeholder p {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 !important;
+}
+
+.life-link-placeholder strong {
+  color: var(--accent-deep);
+}
+
+.life-link-placeholder p span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.life-link-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(194, 158, 245, 0.18);
+  color: var(--accent-deep);
+  font-size: 1.3rem;
+}
+
 .accordion-content {
   max-height: 0;
   overflow: hidden;

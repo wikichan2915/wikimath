@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="用每年佔生命的相對比例，思考為什麼從體驗的角度來看，20歲左右可能已經走過人生的一半。"
+    />
+    <title>WikiChan | 為什麼 20 歲是人生的一半？</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+          processEscapes: true,
+          tags: "ams"
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .life-page {
+        --life-ink: #322747;
+        --life-muted: #71677f;
+        --life-line: rgba(112, 82, 157, 0.18);
+        color: var(--life-ink);
+      }
+
+      .life-page > header {
+        text-align: center;
+      }
+
+      .life-page .section-description {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .life-byline {
+        margin-top: 1.15rem;
+        color: var(--life-muted);
+        font-size: 0.9rem;
+      }
+
+      .life-summary {
+        text-align: center;
+      }
+
+      .life-summary-label {
+        text-align: center;
+      }
+
+      .life-summary-copy {
+        text-align: left;
+      }
+
+      .life-page .article-body {
+        line-height: 1.9;
+      }
+
+      .life-page .article-body > section {
+        margin-top: 2.7rem;
+      }
+
+      .life-page .article-body h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--life-line);
+        color: #49356d;
+        line-height: 1.4;
+      }
+
+      .life-section-number {
+        flex: 0 0 auto;
+        color: #9c7bd0;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.9em;
+        font-weight: 700;
+      }
+
+      .life-page .article-body p {
+        color: #50465e;
+      }
+
+      .life-fraction-list {
+        display: grid;
+        gap: 0.75rem;
+        margin: 1.4rem 0;
+        padding: 1.15rem 1.5rem;
+        border: 1px solid var(--life-line);
+        border-radius: 1rem;
+        background: linear-gradient(135deg, #fff, #f8f3ff);
+        list-style: none;
+      }
+
+      .life-fraction-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.55rem;
+      }
+
+      .life-fraction-list strong {
+        color: #5a43a5;
+        white-space: nowrap;
+      }
+
+      .life-formula {
+        overflow-x: auto;
+        margin: 1.4rem 0;
+        padding: 1.2rem;
+        border: 1px solid var(--life-line);
+        border-radius: 1rem;
+        background: #fbf9ff;
+        color: #49356d;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .life-table-wrap {
+        overflow-x: auto;
+        margin: 1.4rem 0;
+        border: 1px solid var(--life-line);
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 10px 24px rgba(91, 67, 136, 0.06);
+      }
+
+      .life-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 620px;
+        text-align: center;
+      }
+
+      .life-table caption {
+        padding: 1rem;
+        color: #5a43a5;
+        font-weight: 700;
+      }
+
+      .life-table th,
+      .life-table td {
+        padding: 0.75rem 0.85rem;
+        border-top: 1px solid var(--life-line);
+      }
+
+      .life-table thead th {
+        background: #f4edff;
+        color: #49356d;
+        font-size: 0.9rem;
+      }
+
+      .life-table tbody tr:nth-child(even) {
+        background: #fbf9ff;
+      }
+
+      .life-table tbody tr:nth-child(3) {
+        color: #5a43a5;
+        font-weight: 700;
+      }
+
+      .life-note {
+        padding: 0.8rem 1rem;
+        border-left: 3px solid #ae91df;
+        border-radius: 0 0.6rem 0.6rem 0;
+        background: rgba(248, 243, 255, 0.8);
+        color: var(--life-muted) !important;
+        font-size: 0.94rem;
+      }
+
+      blockquote.life-note {
+        margin: 1rem 0;
+      }
+
+      .life-result-list {
+        padding-left: 1.4rem;
+      }
+
+      .life-result-list li + li {
+        margin-top: 0.65rem;
+      }
+
+      .life-chart-card {
+        margin: 1.5rem 0;
+        padding: clamp(0.8rem, 3vw, 1.5rem);
+        border: 1px solid var(--life-line);
+        border-radius: 1.1rem;
+        background:
+          radial-gradient(circle at 90% 0, rgba(194, 158, 245, 0.17), transparent 38%),
+          linear-gradient(145deg, #fff, #f8f4ff);
+        box-shadow: 0 14px 32px rgba(91, 67, 136, 0.08);
+      }
+
+      .life-chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .life-chart text {
+        fill: #625872;
+        font-family: 'Inter', 'Noto Serif TC', 'PMingLiU', sans-serif;
+        font-size: 13px;
+      }
+
+      .life-chart .chart-axis {
+        stroke: #817693;
+        stroke-width: 1.5;
+      }
+
+      .life-chart .chart-tick {
+        stroke: #c9bfd7;
+        stroke-width: 1;
+      }
+
+      .life-chart .chart-curve {
+        fill: none;
+        stroke: #6550cf;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+
+      .life-chart .chart-midpoint {
+        stroke: #e05b78;
+        stroke-dasharray: 6 6;
+        stroke-width: 2;
+      }
+
+      .life-chart .chart-region-label {
+        fill: #514183;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .life-chart-caption {
+        margin: 0.8rem 0 0 !important;
+        color: var(--life-muted) !important;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .life-pdf {
+        overflow: hidden;
+        margin-top: 2.5rem;
+        border: 1px solid var(--life-line);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 12px 30px rgba(91, 67, 136, 0.08);
+      }
+
+      .life-pdf summary {
+        padding: 1rem 1.2rem;
+        color: #5a43a5;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .life-pdf-frame {
+        display: block;
+        width: 100%;
+        height: min(80vh, 900px);
+        border: 0;
+        border-top: 1px solid var(--life-line);
+        background: #fff;
+      }
+
+      .life-pdf-link {
+        display: inline-block;
+        margin: 0.9rem 1.2rem 1.2rem;
+        color: #5a43a5;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .life-fraction-list {
+          padding: 1rem;
+        }
+
+        .life-fraction-list li {
+          flex-wrap: wrap;
+        }
+
+        .life-chart .chart-small-label {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div id="navbar-placeholder"></div>
+
+      <div class="reference-shell">
+        <div class="reference-grid">
+          <div class="shadow-band" aria-hidden="true"></div>
+
+          <main class="main-panel">
+            <div class="inner">
+              <article class="essay-shell life-page">
+                <header>
+                  <p class="section-label">如何用數學看人生</p>
+                  <h1 class="section-title">為什麼 20 歲是人生的一半？</h1>
+                  <p class="section-description">
+                    ——用最簡單的「分數」計算主觀時間的長度
+                  </p>
+                  <p class="life-byline">kiwichan <span aria-hidden="true">·</span> 2026 年 12 月 8 日</p>
+                </header>
+
+                <div class="article-divider" aria-hidden="true"></div>
+
+                <aside class="life-summary" aria-label="模型的核心觀點">
+                  <p class="life-summary-label">摘要 · 主觀體驗的中點</p>
+                  <p class="life-summary-age">
+                    <span>≈</span> 20 <span class="life-summary-unit">歲</span>
+                  </p>
+                  <p class="life-summary-copy">
+                    在客觀的日曆上，如果一個人能活到 80 歲，那麼 40 歲才是人生的中點。
+                    但憑常理與直覺，我們總覺得童年漫長無比，長大後一年卻過得飛快。
+                    本文不談艱深的心理學，也不用微積分，僅透過小學學過的「分數」概念，
+                    計算每一年在生命中所佔的相對比例，說明為何從體驗的角度來看，
+                    20 歲就已經走完了人生的一半。
+                  </p>
+                </aside>
+
+                <div class="article-body">
+                  <section class="life-article-section" aria-labelledby="life-article-heading">
+                    <h2 id="life-article-heading"><span class="life-section-number">01</span>常理的直覺：為什麼一年會「變短」？</h2>
+                    <p>
+                      在日常生活中，我們衡量一段時間「長不長」，往往是拿它跟「我們至今活過的所有時間」作比較：
+                    </p>
+                    <ul class="life-fraction-list">
+                      <li>當你 <strong>1 歲</strong>時，這一年就是你生命的全部，佔了人生的 <strong>$\dfrac{1}{1}$（100%）</strong>。</li>
+                      <li>當你 <strong>2 歲</strong>時，這一年佔了目前總歲數的 <strong>$\dfrac{1}{2}$（50%）</strong>。</li>
+                      <li>當你 <strong>10 歲</strong>時，一年的長度只剩下總生命的 <strong>$\dfrac{1}{10}$（10%）</strong>。</li>
+                      <li>當你 <strong>50 歲</strong>時，一年的份量更縮小為 <strong>$\dfrac{1}{50}$（2%）</strong>。</li>
+                    </ul>
+                    <p>
+                      從常理來看，這完全合理：對一個 5 歲的孩子而言，這個世界的一切都是新鮮的，
+                      吃飯可以是新鮮的，甚麼遊戲都可以是新鮮的，知識也可以是新鮮的⋯⋯
+                      小孩往往會對成年人習以為常的事情感到興趣。試想想你有沒有聽過小朋友說：
+                      「哇！是枱啊；哇！我坐緊巴士啊！」我們大人只會覺得奇怪。
+                    </p>
+                    <p>
+                      年輕的小朋友，甚麼都可以哇一餐。等一個暑假（約 2 個月）相當於他人生的
+                      <strong>$\dfrac{1}{30}$</strong>，感覺像等了一輩子；但對一個 40 歲的成年人來說，
+                      2 個月只佔人生的 <strong>$\dfrac{1}{240}$</strong>，轉眼就過去了。
+                    </p>
+                    <p>
+                      我有時甚至會懷念起小朋友那種甚麼都能驚奇的心態。我們已經很難找到一些真心享受、投入的東西了。
+                      有時候做一個甚麼都瘋瘋癲癲的人也不錯。
+                    </p>
+                  </section>
+
+                  <section class="life-article-section" aria-labelledby="life-sum-heading">
+                    <h2 id="life-sum-heading"><span class="life-section-number">02</span>用分數把「體驗總量」加起來</h2>
+                    <p>
+                      如果我們把每一年「佔當時生命的分數」當作那一年的主觀體驗份量，
+                      那麼只要把這些分數加起來，就能算出一個人累積的「主觀人生長度」。
+                      假設一個人活到 <em>N</em> 歲，他所體驗到的主觀總長度 <em>S<sub>N</sub></em>
+                      可以寫成一連串分數的總和（數學上稱為「調和級數」）：
+                    </p>
+                    <div class="life-formula" role="math" aria-label="S N equals the sum from k equals 1 to N of 1 over k">
+                      \[
+                        S_N = \dfrac{1}{1} + \dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{4} + \cdots + \dfrac{1}{N}
+                        = \sum_{k=1}^{N} \dfrac{1}{k}
+                      \]
+                    </div>
+                    <p>這個算式完全不需要高深數學，就是單純地把每一年的分數累加起來。</p>
+                  </section>
+
+                  <section class="life-article-section" aria-labelledby="life-results-heading">
+                    <h2 id="life-results-heading"><span class="life-section-number">03</span>驚人的計算結果：20 歲真的是中點？</h2>
+                    <p>
+                      現在，來實際算算看。假設一個人的客觀壽命是 80 歲（甚至 100 歲），
+                      這串分數加起來會發生什麼事：
+                    </p>
+                    <div class="life-table-wrap">
+                      <table class="life-table">
+                        <caption>表 1：不同年齡階段累積的「主觀分數總和」對照表</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">客觀年齡（N）</th>
+                            <th scope="col">算式表達</th>
+                            <th scope="col">主觀累積份量（S<sub>N</sub>）</th>
+                            <th scope="col">佔 80 歲總體驗的比例</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr><th scope="row">1 歲</th><td>$\dfrac{1}{1}$</td><td>1.00</td><td>20.1%</td></tr>
+                          <tr><th scope="row">5 歲</th><td>$\dfrac{1}{1} + \cdots + \dfrac{1}{5}$</td><td>2.28</td><td>45.9%</td></tr>
+                          <tr><th scope="row">20 歲</th><td>$\dfrac{1}{1} + \cdots + \dfrac{1}{20}$</td><td>3.60</td><td>72.4%</td></tr>
+                          <tr><th scope="row">40 歲</th><td>$\dfrac{1}{1} + \cdots + \dfrac{1}{40}$</td><td>4.28</td><td>86.1%</td></tr>
+                          <tr><th scope="row">80 歲</th><td>$\dfrac{1}{1} + \cdots + \dfrac{1}{80}$</td><td>4.97</td><td>100.0%</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <p class="life-note">
+                      註：若扣除 0 到 3 歲沒有清晰記憶的嬰兒期，以下從 4 歲開始計算至 80 歲。
+                    </p>
+                    <div class="life-formula" role="math" aria-label="從 4 歲到 20 歲的體驗總和約為 1.76">
+                      \[
+                        4 \text{ 歲至 } 20 \text{ 歲：}\quad
+                        \dfrac{1}{4} + \dfrac{1}{5} + \cdots + \dfrac{1}{20} \approx 1.76
+                      \]
+                    </div>
+                    <div class="life-formula" role="math" aria-label="從 21 歲到 80 歲的體驗總和約為 1.37">
+                      \[
+                        21 \text{ 歲至 } 80 \text{ 歲：}\quad
+                        \dfrac{1}{21} + \dfrac{1}{22} + \cdots + \dfrac{1}{80} \approx 1.37
+                      \]
+                    </div>
+                    <p>透過這個簡單的加法可以發現：</p>
+                    <ol class="life-result-list">
+                      <li>從 <strong>4 歲到 20 歲</strong>（短短 17 年），我們累積的主觀體驗總和為 <strong>1.76</strong>。</li>
+                      <li>
+                        從 <strong>21 歲到 80 歲</strong>（漫長的 60 年），後面的分數因為分母越來越大，
+                        全部加起來竟然只有 <strong>1.37</strong>！
+                      </li>
+                    </ol>
+                  </section>
+
+                  <section class="life-article-section" aria-labelledby="life-graph-heading">
+                    <h2 id="life-graph-heading"><span class="life-section-number">04</span>另外一種看法</h2>
+                    <p>
+                      還有另外一種看法，就是把人生的體驗和時間比喻為一個衰減的指數函數。
+                      以下圖像是概念示意：體驗份量隨時間減少，並以曲線下面積的中點標示約 20 歲。
+                    </p>
+                    <figure class="life-chart-card">
+                      <svg class="life-chart" viewBox="0 0 720 390" role="img" aria-labelledby="life-chart-title life-chart-desc">
+                        <title id="life-chart-title">體驗份量隨年齡衰減的示意圖</title>
+                        <desc id="life-chart-desc">一條指數衰減曲線，0至20歲下方面積與20至80歲下方面積相等；虛線標示約20歲。</desc>
+                        <defs>
+                          <linearGradient id="life-first-half" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#aa91f2" stop-opacity="0.62" />
+                            <stop offset="100%" stop-color="#aa91f2" stop-opacity="0.2" />
+                          </linearGradient>
+                          <linearGradient id="life-second-half" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#b8c5f3" stop-opacity="0.48" />
+                            <stop offset="100%" stop-color="#b8c5f3" stop-opacity="0.16" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M72 292 L72 48 C112 86 177 137 222 158 L222 292 Z" fill="url(#life-first-half)" />
+                        <path d="M222 158 C293 194 365 218 373 221 C457 249 558 270 658 279 L658 292 L222 292 Z" fill="url(#life-second-half)" />
+                        <line class="chart-axis" x1="72" y1="292" x2="671" y2="292" />
+                        <line class="chart-axis" x1="72" y1="292" x2="72" y2="35" />
+                        <path class="chart-curve" d="M72 48 C112 86 177 137 222 158 C293 194 365 218 373 221 C457 249 558 270 658 279" />
+                        <line class="chart-midpoint" x1="222" y1="158" x2="222" y2="292" />
+                        <g aria-hidden="true">
+                          <line class="chart-tick" x1="72" y1="292" x2="72" y2="299" />
+                          <line class="chart-tick" x1="222" y1="292" x2="222" y2="299" />
+                          <line class="chart-tick" x1="372" y1="292" x2="372" y2="299" />
+                          <line class="chart-tick" x1="522" y1="292" x2="522" y2="299" />
+                          <line class="chart-tick" x1="658" y1="292" x2="658" y2="299" />
+                          <text x="72" y="319" text-anchor="middle">0</text>
+                          <text x="222" y="319" text-anchor="middle">約 20</text>
+                          <text x="372" y="319" text-anchor="middle">40</text>
+                          <text x="522" y="319" text-anchor="middle">60</text>
+                          <text x="658" y="319" text-anchor="middle">80 歲</text>
+                        </g>
+                        <text x="31" y="165" text-anchor="middle" transform="rotate(-90 31 165)">相對份量／新鮮感</text>
+                        <text x="365" y="355" text-anchor="middle">時間／年齡階段（x）</text>
+                        <text class="chart-region-label chart-small-label" x="146" y="240" text-anchor="middle">前 50% 體驗</text>
+                        <text class="chart-region-label chart-small-label" x="430" y="272" text-anchor="middle">後 50% 體驗</text>
+                        <text x="236" y="177" fill="#c74667" class="chart-small-label">面積中點</text>
+                      </svg>
+                      <figcaption class="life-chart-caption">
+                        圖 1：衰減曲線（e<sup>−x</sup>）的面積中點示意圖；左右兩塊色塊的面積相等。
+                      </figcaption>
+                    </figure>
+                    <p class="life-note">
+                      這張曲線圖是輔助理解的示意，不是心理學實測結果；它與前面逐年累加倒數分數的計算是兩種不同的表達方式。
+                    </p>
+                  </section>
+
+                  <section class="life-article-section" aria-labelledby="life-conclusion-heading">
+                    <h2 id="life-conclusion-heading"><span class="life-section-number">05</span>結語</h2>
+                    <p>
+                      不需要微積分，光是把每一年佔生命的「分數」老老實實地加起來，
+                      我們就能得到一個既殘酷又浪漫的結論：從記憶與體驗的份量來看，
+                      <strong>人生在 20 歲左右，確實就已經過完一半了。</strong>
+                    </p>
+                  </section>
+
+                  <section class="life-article-section" aria-labelledby="life-objection-heading">
+                    <h2 id="life-objection-heading"><span class="life-section-number">06</span>反駁？</h2>
+                    <p>這時一定有人會反駁：這個模型不準確！畢竟，就如某人兄說的：</p>
+                    <blockquote class="life-note">
+                      <p>「所有數學模型都是錯的，但是有些是有用的」</p>
+                      <p>“All math models are wrong, but some are useful.”</p>
+                    </blockquote>
+                    <p>
+                      就跟博弈論一樣，這個模型總是下了一些不合理的假設，例如有一些人生體驗是特定歲數才能體驗到的，
+                      像兒女長大、衰老等等；甚至有人會說，年輕人有年輕人的煩惱，長者有長者的煩惱。
+                      但我想和博弈論一樣，模型給出的觀點（insight）才是有用的：
+                      從博弈論能看出，要解決問題，重點不在人，而在解決制度；而這個模型很明顯就是鼓勵我們活在當下，
+                      努力發掘一些自己感興趣的事，去對抗這種衰減的函數。
+                    </p>
+                  </section>
+
+                  <details class="life-pdf">
+                    <summary>查看原始文章 PDF</summary>
+                    <iframe class="life-pdf-frame" src="life.pdf#view=FitH" title="為什麼 20 歲是人生的一半？原始 PDF" loading="lazy"></iframe>
+                    <a class="life-pdf-link" href="life.pdf" target="_blank" rel="noopener noreferrer">在新分頁開啟或下載 PDF</a>
+                  </details>
+
+                  <section class="life-resources" aria-labelledby="life-resources-heading">
+                    <h2 id="life-resources-heading">延伸觀看</h2>
+
+                    <div class="life-video">
+                      <div class="life-video-frame">
+                        <iframe
+                          src="https://www.youtube-nocookie.com/embed/JdhRD4TKh48"
+                          title="以體驗衡量人生的 YouTube 影片"
+                          loading="lazy"
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowfullscreen
+                        ></iframe>
+                      </div>
+                      <p class="life-resource-caption">
+                        影片：
+                        <a
+                          href="https://youtu.be/JdhRD4TKh48?si=lC-ADIu_e3gDr8wP"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >在 YouTube 觀看</a>
+                      </p>
+                    </div>
+                  </section>
+                </div>
+              </article>
+            </div>
+          </main>
+
+          <div class="shadow-band right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="nav.js"></script>
+  </body>
+</html>
